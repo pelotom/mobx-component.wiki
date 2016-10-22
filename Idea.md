@@ -6,11 +6,11 @@ import { observer } from 'mobx-react'
 
 const cache = new Map<React.StatelessComponent<any>, React.ComponentClass<any>>()
 
-export function mobxElement<M>(component: React.StatelessComponent<M>, model: M, children?: React.ReactNode[]) {
+export default function<M>(component: React.StatelessComponent<M>, model: M, children?: React.ReactNode[]) {
   let observed = cache.get(component)
 
   if (!observed) {
-    observed = observer(({ model }) => component(model))
+    observed = observer<{ model: M }>(({ model }) => component(model))
     cache.set(component, observed)
   }
 
